@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otto’s homework: The Thaw</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Literata:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--night:#142A3E;--snow:#F5F8FA;--glacier:#CFE3EE;--rope:#E8551C;--flag:#F4B400;--ink:#142A3E;--card:#fff;--soft:#4C6476;--line:#C9D6DF;--ok:#23634A;
+--disp:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;--body:'Atkinson Hyperlegible',Verdana,system-ui,sans-serif;--read:'Literata',Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--snow);color:var(--ink);font:400 21px/1.6 var(--body)}
+h1,h2,h3{font-family:var(--disp);line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--flag);outline-offset:3px}
+.hero{background:var(--night);color:#fff;padding:28px 0 30px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.top{display:flex;gap:22px;align-items:center}
+.emb{width:96px;height:96px;flex:none}
+.hero h1{font-size:clamp(32px,6vw,50px);font-weight:800}
+.hero p{margin:8px 0 0;font-size:21px;color:#E3ECF2}
+.task{background:rgba(255,255,255,.1);border-radius:18px;padding:16px 20px;margin-top:20px}
+.task b{color:var(--flag)}
+nav.steps{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
+nav.steps a{color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font:600 17px var(--disp)}
+section{margin:36px 0}
+h2{font-size:32px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+h2 .n{background:var(--rope);color:#fff;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:24px;flex:none}
+.card{background:var(--card);border-radius:18px;padding:18px 22px;border:2px solid var(--line)}
+.passage p{font:400 21px/1.8 var(--read);margin:0 0 16px}
+.passage .pn{font:800 15px var(--disp);background:var(--glacier);border-radius:6px;padding:1px 8px;margin-right:8px;vertical-align:2px}
+.tips{display:grid;gap:12px}
+.tip{background:var(--card);border-radius:16px;padding:14px 18px;border-left:10px solid var(--rope)}
+.tip h3{font-size:22px}.tip p{margin:6px 0 0}
+.eg{font-family:var(--read);font-style:italic;background:var(--snow);border-radius:10px;padding:8px 12px;margin-top:8px}
+.plan{display:grid;gap:12px}
+.plan label{display:block;background:var(--card);border-radius:16px;padding:12px 16px;border:2px solid var(--line)}
+.plan b{font:700 20px var(--disp)}.plan span{display:block;color:var(--soft);font-size:18px}
+textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:400 20px/1.6 var(--body);color:var(--ink);background:#fff;margin-top:8px;resize:vertical}
+.plan textarea{min-height:70px}
+#story{min-height:520px;font:400 21px/1.8 var(--read)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}
+.pill{background:var(--glacier);border-radius:999px;padding:6px 14px;font-weight:700}
+.btn{border:0;border-radius:999px;background:var(--night);color:#fff;font:600 20px var(--disp);padding:12px 22px}
+.btn.ghost{background:#fff;color:var(--night);box-shadow:inset 0 0 0 3px var(--night)}
+.btn.go{background:var(--rope)}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check li label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:12px;padding:10px 14px;border:2px solid var(--line)}
+.check input{width:26px;height:26px;flex:none;margin-top:3px;accent-color:var(--ok)}
+.send{background:var(--night);color:#fff;border-radius:22px;padding:22px}
+.send h2{color:#fff}.send p{margin:6px 0 14px}
+.send .btn{background:#fff;color:var(--night)}.send .btn.go{background:var(--rope);color:#fff}
+#msg{margin-top:12px;font-weight:700;color:var(--flag);min-height:1.5em}
+#name{font:400 20px var(--body);border-radius:10px;border:0;padding:10px 12px;width:min(320px,100%)}
+@media print{.hero,nav,.plan,.tips,.send,.bar button,#passage{display:none}#story{border:0;min-height:0}}
+@media (max-width:600px){body{font-size:19px}.emb{width:70px;height:70px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="top"><div id="emb"></div><div><h1>Otto’s homework: The Thaw</h1><p>Continue Nell’s story from <i>The Frost Fair</i>.</p></div></div>
+  <div class="task">Write the next part of the story. You have <b>25 minutes</b>: plan for <b>4</b>, write for <b>18</b>, check for <b>3</b>. Your work saves on this device as you type.</div>
+  <nav class="steps"><a href="#passage">1. Read</a><a href="#how">2. How to do it well</a><a href="#plan">3. Plan</a><a href="#write">4. Write</a><a href="#checkit">5. Check</a><a href="#sendit">6. Send</a></nav>
+</div></header>
+<main class="wrap">
+
+<section id="passage"><h2><span class="n">1</span>Read the passage again</h2>
+<div class="card passage">
+<h3 style="font-size:26px;margin-bottom:12px">The Frost Fair</h3>
+<p><span class="pn">1</span>By the second week of the frost, the river had stopped being a river. Where barges had once groaned against the tide, there was now a road of grey ice, and on it, impossibly, a street. Tents of patched sail-cloth leaned against each other. A printer had dragged his press out onto the ice and was selling cards that said PRINTED ON THE THAMES, and people queued to buy them as if they were proof of a miracle.</p>
+<p><span class="pn">2</span>Nell had never seen so many people look so happy about being cold. A man roasted a whole sheep over a fire that hissed and spat on the ice; children skidded between the stalls with their arms flung out like wings; somewhere a fiddler was playing a tune that kept changing its mind about whether it was sad. Nell’s father held her hand so tightly that her fingers ached.</p>
+<p><span class="pn">3</span>“Stay close,” he said, for the third time. He was a waterman, and the frost had taken his living as surely as it had taken the river. For two weeks no boat had moved, and for two weeks there had been less on the table each night. Nell knew he had not come to the fair to enjoy himself. He had come to see whether the ice was thinning.</p>
+<p><span class="pn">4</span>Near the bridge, where the current had always run fastest, the ice had turned the colour of a bruise. Her father knelt, pressed his palm flat against it, and listened, though Nell could not imagine what he was listening for. When he stood up, his face had changed. “Two days,” he said quietly. “Perhaps three.” Around them the fiddler played on, and nobody else seemed to hear the river breathing underneath.</p>
+</div></section>
+
+<section id="how"><h2><span class="n">2</span>How to write a really good continuation</h2>
+<div class="tips">
+<div class="tip"><h3>Step 1: Stay in the same story</h3><p>Past tense, third person (“Nell”, “she”), just like the passage. Nell and her father should still sound like themselves: she watches and wonders; he is quiet, careful and worried.</p></div>
+<div class="tip"><h3>Step 2: Use what the writer set up</h3><p>The thinning ice, the bruise-coloured patch near the bridge, “two days, perhaps three”, the fiddler, the crowd who notice nothing, and the family’s money worries. Pick at least two and bring them back.</p></div>
+<div class="tip"><h3>Step 3: Start in the middle of something</h3><p>Do not start with “The next day…”. Drop the reader straight into a moment.</p><div class="eg">The first crack came on the second night, a sound like a door slamming somewhere under the world.</div></div>
+<div class="tip"><h3>Step 4: Build the tension slowly</h3><p>Small warnings first (a groan in the ice, water seeping at the edges), then bigger ones. Let the crowd keep celebrating while Nell knows the truth.</p></div>
+<div class="tip"><h3>Step 5: Show, do not tell</h3><p>Not “Nell was scared” but what her body does.</p><div class="eg">Nell’s mouth went dry. She counted the stalls between herself and the bank: eleven.</div></div>
+<div class="tip"><h3>Step 6: Use every sense</h3><p>What does the thaw <b>sound</b> like? <b>Feel</b> like underfoot? <b>Smell</b> like? The original writer uses sound brilliantly: hissing, the fiddler, the river “breathing”.</p></div>
+<div class="tip"><h3>Step 7: Vary your sentences</h3><p>Long, flowing sentences for the busy fair. Very short ones at the most dangerous moment.</p><div class="eg">Then the ice moved.</div></div>
+<div class="tip"><h3>Step 8: An ending that echoes the start</h3><p>Return to something from the passage, changed: the printed cards, the fiddler’s tune, Nell’s hand in her father’s, or the river becoming a river again.</p><div class="eg">This time it was Nell who held her father’s hand, and she did not let go.</div></div>
+</div></section>
+
+<section id="plan"><h2><span class="n">3</span>Plan (4 minutes)</h2>
+<div class="plan">
+<label><b>Opening</b><span>One sentence that drops the reader into a moment.</span><textarea data-k="p1"></textarea></label>
+<label><b>Build-up</b><span>Where are we, and what warnings appear?</span><textarea data-k="p2"></textarea></label>
+<label><b>Problem</b><span>What goes wrong, and who is in danger?</span><textarea data-k="p3"></textarea></label>
+<label><b>Climax</b><span>The tensest moment. Use a very short sentence.</span><textarea data-k="p4"></textarea></label>
+<label><b>Ending</b><span>How is it resolved? How does Nell feel? Echo the start.</span><textarea data-k="p5"></textarea></label>
+</div></section>
+
+<section id="write"><h2><span class="n">4</span>Write (18 minutes)</h2>
+<div class="bar"><button class="btn go" id="timer">Start 25-minute timer</button><span class="pill" id="clock">25:00</span><span class="pill" id="wc">0 words</span></div>
+<textarea id="story" data-k="story" placeholder="Start your continuation here…"></textarea>
+</section>
+
+<section id="checkit"><h2><span class="n">5</span>Check (3 minutes)</h2>
+<ul class="check">
+<li><label><input type="checkbox" data-k="c1">Past tense all the way through</label></li>
+<li><label><input type="checkbox" data-k="c2">At least two things from the passage come back</label></li>
+<li><label><input type="checkbox" data-k="c3">A moment where actions show a feeling</label></li>
+<li><label><input type="checkbox" data-k="c4">Sound, touch or smell, not only sight</label></li>
+<li><label><input type="checkbox" data-k="c5">One very short sentence at the climax</label></li>
+<li><label><input type="checkbox" data-k="c6">Speech marks, capital letters and full stops checked</label></li>
+<li><label><input type="checkbox" data-k="c7">The ending echoes the start</label></li>
+</ul></section>
+
+<section id="sendit"><div class="send"><h2><span class="n">6</span>Send it to Adam</h2>
+<p>Choose one. <b>Share</b> works best on an iPad, phone or Mac; <b>Copy</b> lets you paste it into an email or message; <b>Download</b> saves a Word file to attach.</p>
+<label>Your name: <input id="name" data-k="name" value="Otto"></label>
+<div class="bar"><button class="btn go" id="share">Share</button><button class="btn" id="copy">Copy</button><button class="btn" id="dl">Download</button></div>
+<div id="msg" role="status"></div>
+</div></section>
+</main>
+<script>
+const EMBLEM = `<svg class="clock" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="mclip"><circle cx="60" cy="60" r="54"/></clipPath></defs><g clip-path="url(#mclip)"><rect width="120" height="120" fill="#1B3A55"/><g class="hand" id="hh" style="transform-origin:88px 34px"><circle cx="88" cy="34" r="9" fill="#F4B400"/>${[0,45,90,135,180,225,270,315].map(a=>`<line x1="${88+13*Math.cos(a*Math.PI/180)}" y1="${34+13*Math.sin(a*Math.PI/180)}" x2="${88+17*Math.cos(a*Math.PI/180)}" y2="${34+17*Math.sin(a*Math.PI/180)}" stroke="#F4B400" stroke-width="3" stroke-linecap="round"/>`).join('')}</g><path d="M0 120 L0 92 L30 64 L48 80 L70 44 L120 104 L120 120 Z" fill="#2B5675"/><path d="M0 120 L0 102 L26 86 L44 98 L64 70 L86 92 L120 80 L120 120 Z" fill="#CFE3EE"/><path d="M70 44 L78 54 L72 52 L66 56 L62 54 Z" fill="#fff"/><line x1="70" y1="44" x2="70" y2="26" stroke="#142A3E" stroke-width="3"/><path d="M70 26 L86 31 L70 36 Z" fill="#E8551C"/><path d="M14 110 C30 104 40 100 52 92 S64 76 70 46" fill="none" stroke="#E8551C" stroke-width="3" stroke-dasharray="3 5" stroke-linecap="round"/></g><circle cx="60" cy="60" r="54" fill="none" stroke="#142A3E" stroke-width="4"/></svg>`;
+
+
+document.getElementById('emb').innerHTML = EMBLEM.replace('class="clock"', 'class="emb"');
+const KEY = 'ottoThawHomework_v1';
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const $ = s => document.querySelector(s);
+document.querySelectorAll('[data-k]').forEach(el => {
+  const k = el.dataset.k;
+  if (el.type === 'checkbox') { el.checked = !!S[k]; el.onchange = () => { S[k] = el.checked; save(); }; }
+  else { if (S[k] !== undefined) el.value = S[k]; el.oninput = () => { S[k] = el.value; save(); if (k === 'story') count(); }; }
+});
+function count() { const n = ($('#story').value.trim().match(/\S+/g) || []).length; $('#wc').textContent = n + ' words'; }
+count();
+let left = 25 * 60, t = null;
+const show = () => $('#clock').textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+$('#timer').onclick = () => {
+  if (t) { clearInterval(t); t = null; $('#timer').textContent = 'Carry on'; return; }
+  $('#timer').textContent = 'Pause';
+  t = setInterval(() => { left--; show(); if (left === 21 * 60) say('4 minutes up: start writing now.'); if (left === 3 * 60) say('3 minutes left: stop and check.'); if (left <= 0) { clearInterval(t); t = null; $('#clock').textContent = 'Time!'; say('Time is up. Well done.'); } }, 1000);
+};
+function say(m) { $('#msg').textContent = m; }
+function fullText() {
+  const nm = $('#name').value || 'Otto';
+  const plan = ['Opening', 'Build-up', 'Problem', 'Climax', 'Ending'].map((h, i) => h + ': ' + (S['p' + (i + 1)] || '')).join('\n');
+  return 'The Thaw, by ' + nm + '\n\n' + ($('#story').value.trim() || '(no story written yet)') + '\n\n---\nPlan\n' + plan + '\n\n' + ($('#story').value.trim().match(/\S+/g) || []).length + ' words';
+}
+$('#share').onclick = async () => {
+  const txt = fullText();
+  if (navigator.share) { try { await navigator.share({ title: 'The Thaw, by ' + ($('#name').value || 'Otto'), text: txt }); say('Shared. Thank you!'); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  say('Sharing does not work in this browser. Use Copy or Download instead.');
+};
+$('#copy').onclick = async () => {
+  const txt = fullText();
+  try { await navigator.clipboard.writeText(txt); say('Copied. Now paste it into an email or message to Adam.'); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); say('Copied. Now paste it into an email or message to Adam.'); } catch (e2) { say('Copy did not work here. Use Download instead.'); } ta.remove(); }
+};
+$('#dl').onclick = () => {
+  const nm = $('#name').value || 'Otto';
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const body = esc($('#story').value.trim()).split(/\n+/).map(p => '<p>' + p + '</p>').join('');
+  const plan = ['Opening', 'Build-up', 'Problem', 'Climax', 'Ending'].map((h, i) => '<p><b>' + h + ':</b> ' + esc(S['p' + (i + 1)] || '') + '</p>').join('');
+  const doc = '<html><head><meta charset="utf-8"><style>body{font-family:Georgia,serif;font-size:14pt;line-height:1.6}</style></head><body><h1>The Thaw</h1><p><i>by ' + esc(nm) + '</i></p>' + body + '<hr><h2>Plan</h2>' + plan + '</body></html>';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff', doc], { type: 'application/msword' }));
+  a.download = 'The Thaw by ' + nm + '.doc';
+  document.body.appendChild(a); a.click(); a.remove();
+  say('Downloaded. Attach the file to an email to Adam.');
+};
+</script>
+</body>
+</html>
